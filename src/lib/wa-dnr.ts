@@ -82,7 +82,7 @@ async function fetchWithTimeout(url: string, timeoutMs: number): Promise<Respons
   try {
     return await fetch(url, {
       headers: {
-        'User-Agent': 'WaMilepostMap/1.0 (ataary.com/milepost-to-coordinates)',
+        'User-Agent': 'WaMilepostMap/1.0 (mapsdemo.johnsonfarms.us)',
         Accept: 'application/json',
       },
       cache: 'no-store',

@@ -39,7 +39,7 @@ async function nominatim(q: string, limit = 6): Promise<RawResult[]> {
   });
   const res = await fetch(`${NOMINATIM_BASE}?${params.toString()}`, {
     headers: {
-      'User-Agent': 'WaMilepostMap/1.0 (ataary.com/milepost-to-coordinates)',
+      'User-Agent': 'WaMilepostMap/1.0 (mapsdemo.johnsonfarms.us)',
       Accept: 'application/json',
     },
     // Nominatim's free tier is unhappy with bursts; one slow request is fine.
