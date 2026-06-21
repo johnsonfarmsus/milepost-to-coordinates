@@ -1,0 +1,45 @@
+# OS / editor cruft
+.DS_Store
+Thumbs.db
+*.swp
+*.swo
+.idea/
+.vscode/
+
+# Common build / venv artifacts
+*.pyc
+__pycache__/
+.venv/
+venv/
+env/
+node_modules/
+dist/
+build/
+*.egg-info/
+
+# Next.js
+.next/
+out/
+next-env.d.ts
+*.tsbuildinfo
+
+# Prisma local sqlite (any depth — also catches prisma/prisma/prod.db)
+prisma/**/*.db
+prisma/**/*.db-journal
+prisma/*.db
+prisma/*.db-journal
+prisma/dev.db*
+
+# OWUI-specific
+memory/archive/
+.owui-cache/
+
+# Claude Code working files (session logs, carry-forward notes)
+.claude/
+
+# Local env / secrets
+.env
+.env.local
+*.log
+archive
+current.md

@@ -1,0 +1,42 @@
+// Washington State Milepost Map — Prisma schema.
+// Mileposts are sourced from WSDOT's MilepostValues 1-mile layer (Esri REST).
+
+generator client {
+  provider = "prisma-client-js"
+}
+
+datasource db {
+  provider = "sqlite"
+  url      = env("DATABASE_URL")
+}
+
+model Route {
+  id            String     @id @default(cuid())
+  // Display label, e.g. "I-5", "US-2", "SR-20"
+  routeNumber   String     @unique
+  // INTERSTATE | US_HIGHWAY | STATE_ROUTE
+  routeType     String
+  // Optional human-friendly label
+  name          String?
+  // 'NS' or 'EW' — inferred from the route's mile-marker bounding box.
+  // Drives which compass-direction buttons the UI shows.
+  axis          String?
+  // Comma-separated set of compass directions present on this route, e.g. "N,S".
+  directions    String?
+  mileposts     Milepost[]
+}
+
+model Milepost {
+  id        String  @id @default(cuid())
+  routeId   String
+  route     Route   @relation(fields: [routeId], references: [id], onDelete: Cascade)
+  milepost  Float
+  latitude  Float
+  longitude Float
+  // 'N' | 'S' | 'E' | 'W' | 'B' (both) — matches WSDOT Direction codes.
+  direction String?
+
+  @@index([routeId])
+  @@index([routeId, milepost])
+  @@index([routeId, direction])
+}
