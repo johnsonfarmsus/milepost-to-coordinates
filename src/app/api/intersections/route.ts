@@ -138,7 +138,7 @@ async function geocodeLocality(locality: string): Promise<{ lat: number; lon: nu
   });
   const res = await fetch(`${NOMINATIM_BASE}?${params.toString()}`, {
     headers: {
-      'User-Agent': 'WaMilepostMap/1.0 (maps.ataary.com)',
+      'User-Agent': 'WaMilepostMap/1.0 (ataary.com/milepost-to-coordinates)',
       Accept: 'application/json',
     },
     cache: 'no-store',
@@ -469,7 +469,7 @@ async function googleMapsIntersection(
   try {
     const res = await fetch(url, {
       headers: {
-        'User-Agent': 'WaMilepostMap/1.0 (maps.ataary.com)',
+        'User-Agent': 'WaMilepostMap/1.0 (ataary.com/milepost-to-coordinates)',
         Accept: 'application/json',
       },
       cache: 'no-store',
@@ -682,7 +682,7 @@ async function overpassIntersection(
     method: 'POST',
     headers: {
       'Content-Type': 'application/x-www-form-urlencoded',
-      'User-Agent': 'WaMilepostMap/1.0 (maps.ataary.com)',
+      'User-Agent': 'WaMilepostMap/1.0 (ataary.com/milepost-to-coordinates)',
     },
     body: `data=${encodeURIComponent(query)}`,
     cache: 'no-store',
@@ -808,7 +808,7 @@ async function fetchAllRoadNames(bbox: BBox): Promise<string[]> {
     method: 'POST',
     headers: {
       'Content-Type': 'application/x-www-form-urlencoded',
-      'User-Agent': 'WaMilepostMap/1.0 (maps.ataary.com)',
+      'User-Agent': 'WaMilepostMap/1.0 (ataary.com/milepost-to-coordinates)',
     },
     body: `data=${encodeURIComponent(query)}`,
     cache: 'no-store',
@@ -905,7 +905,7 @@ async function nominatimIntersection(
   });
   const res = await fetch(`${NOMINATIM_BASE}?${params.toString()}`, {
     headers: {
-      'User-Agent': 'WaMilepostMap/1.0 (maps.ataary.com)',
+      'User-Agent': 'WaMilepostMap/1.0 (ataary.com/milepost-to-coordinates)',
       Accept: 'application/json',
     },
     cache: 'no-store',

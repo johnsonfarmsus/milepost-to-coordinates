@@ -112,7 +112,7 @@ export async function fetchRoadSegments(
     const url = `${LAPR_URL}?${params.toString()}`;
     const res = await fetch(url, {
       headers: {
-        'User-Agent': 'WaMilepostMap/1.0 (maps.ataary.com)',
+        'User-Agent': 'WaMilepostMap/1.0 (ataary.com/milepost-to-coordinates)',
         Accept: 'application/json',
       },
       cache: 'no-store',

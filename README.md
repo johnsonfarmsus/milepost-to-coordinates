@@ -11,7 +11,7 @@ state and the home-region focus are just configuration — see
 [Retargeting to your region](#retargeting-to-your-region) to point it at
 somewhere else.
 
-> Live demo: **maps.ataary.com**
+> Live demo: **ataary.com/milepost-to-coordinates/**
 
 ## Stack
 
